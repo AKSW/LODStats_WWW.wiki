@@ -1,8 +1,5 @@
+Get all datasets at the particular data range.
 ```
-PREFIX ldso: <http://lodstats.aksw.org/ontology/ldso.owl#>
-PREFIX dc: <http://purl.org/dc/terms/>
-PREFIX foaf: <http://xmlns.com/foaf/0.1/>
-
 select ?datasetName ?evaluationDate ?ckanCatalogName where 
 {?statResult a ldso:StatResult.
  ?statResult dc:modified ?evaluationDate.
@@ -10,6 +7,5 @@ select ?datasetName ?evaluationDate ?ckanCatalogName where
  ?dataset dc:identifier ?datasetName.
  ?dataset dc:isPartOf ?ckanCatalog.
  ?ckanCatalog dc:identifier ?ckanCatalogName. 
- FILTER (?evaluationDate < "2014-05-23T10:20:13+05:30"^^xsd:dateTime)} 
-LIMIT 1000
+ FILTER (?evaluationDate < "2012-01-01T00:00:00+00:00"^^xsd:dateTime && ?evaluationDate > "2011-02-01T00:00:00+00:00"^^xsd:dateTime)}
 ```
